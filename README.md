@@ -187,7 +187,8 @@ Alternatively, run `/plugin`, open the **Discover** tab, and select the plugins 
 `axci mcp` and `axvs mcp`, respectively). No manual edits to `~/.claude.json` are required. When a plugin is enabled
 mid-session, run `/reload-plugins` to connect its MCP server. The matching pip package must also be installed in the
 Python environment active when Claude Code starts, since the server launches through the `axci` or `axvs` command and
-fails to start without it.
+fails to start without it. Each of these plugins also runs a session-start hook that tells the agent to work through its
+MCP tools, because the `axci` and `axvs` commands refuse an AI agent's call to any command that an MCP tool replaces.
 
 Each plugin can be installed at a different scope, depending on the intended use:
 - **user** (default): available across all projects for the current user.

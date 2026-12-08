@@ -31,6 +31,28 @@ phase ordering, handoff conditions, and decision guidance.
 
 ---
 
+## Agent requirements
+
+Every operation covered by an `ataraxis-communication-interface` MCP tool MUST go through that tool. The `axci` CLI
+refuses an AI agent's call to every command that an MCP tool replaces, so the command line belongs to the user.
+`/cli-reference` documents the single-call override, which is reserved for a server that
+`/communication-mcp-environment-setup` cannot restore.
+
+The tools below carry this plugin's core work, and the skill named beside each job owns its parameters and its workflow.
+
+| Job                                       | Tools                                                                                            | Owning skill                |
+|-------------------------------------------|--------------------------------------------------------------------------------------------------|-----------------------------|
+| Discover controllers and check the broker | `list_microcontrollers_tool`, `check_mqtt_broker_tool`                                           | `/microcontroller-setup`    |
+| Author an extraction configuration        | `write_extraction_config_tool`, `read_extraction_config_tool`, `validate_extraction_config_tool` | `/extraction-configuration` |
+| Extract module and kernel data from logs  | `prepare_log_processing_batch_tool`, then `execute_log_processing_jobs_tool`                     | `/log-processing`           |
+| Verify and query the extracted data       | `verify_processing_output_tool`, `query_extracted_events_tool`                                   | `/log-processing-results`   |
+
+Claude Code may defer MCP tools behind ToolSearch when many servers are installed, so a tool named above can be absent
+from your tool list. Load it by name through ToolSearch before concluding that the server is down, and invoke
+`/communication-mcp-environment-setup` only when the search finds no `ataraxis-communication-interface` tool.
+
+---
+
 ## Pipeline phases
 
 ```text
