@@ -37,6 +37,28 @@ for detailed tool usage, parameter reference, and troubleshooting.
 
 ---
 
+## Agent requirements
+
+Every operation covered by an `ataraxis-video-system` MCP tool MUST go through that tool. The `axvs` CLI refuses an AI
+agent's call to every command that an MCP tool replaces, so the command line belongs to the user. `/cli-reference`
+documents the single-call override, which is reserved for a server that `/video-mcp-environment-setup` cannot restore.
+
+The tools below carry this plugin's core work, and the skill named beside each job owns its parameters and its workflow.
+
+| Job                                 | Tools                                                                                                       | Owning skill      |
+|-------------------------------------|-------------------------------------------------------------------------------------------------------------|-------------------|
+| Discover cameras and check the host | `list_cameras_tool`, `check_runtime_requirements_tool`, `get_cti_status_tool`, `set_cti_file_tool`          | `/camera-setup`   |
+| Configure a GenICam camera          | `read_genicam_node_tool`, `write_genicam_node_tool`, `dump_genicam_config_tool`, `load_genicam_config_tool` | `/camera-setup`   |
+| Record a test session               | `start_video_session_tool`, `start_frame_saving_tool`, `stop_frame_saving_tool`, `stop_video_session_tool`  | `/camera-setup`   |
+| Process frame timestamps from logs  | `prepare_log_processing_batch_tool`, then `execute_log_processing_jobs_tool`                                | `/log-processing` |
+| Verify a finished recording         | `assemble_log_archives_tool`, `validate_video_file_tool`                                                    | `/post-recording` |
+
+Claude Code may defer MCP tools behind ToolSearch when many servers are installed, so a tool named above can be absent
+from your tool list. Load it by name through ToolSearch before concluding that the server is down, and invoke
+`/video-mcp-environment-setup` only when the search finds no `ataraxis-video-system` tool.
+
+---
+
 ## Pipeline phases
 
 ```text
